@@ -1,0 +1,10 @@
+# 비밀값
+.env
+*.env
+*.pem
+*.key
+kubeconfig*
+# 편집기·OS
+.vscode/
+.idea/
+.DS_Store
