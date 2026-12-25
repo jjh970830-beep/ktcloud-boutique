@@ -32,3 +32,14 @@ redis는 `redis:alpine`을 씁니다.
 ## 출처
 
 `src/frontend/`와 `LICENSE`는 [GoogleCloudPlatform/microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo) v0.10.7에서 가져왔습니다. Copyright Google LLC, Apache License 2.0.
+
+## 진행 기록
+
+### #1 로컬 환경
+- 도구 : kind(v0.33.0), git(2.56.0), WSL(docker-desktop 하나 Running, VERSION 2), Docker Desktop(Desktop 4.99.0 / 엔진 29.9.3, Client·Server 둘 다 응답),kubectl(v1.36.1)
+- 늘 보내던곳이 api 서버였는데 정작 입으로 말하거나 생각해본적이없었음
+
+### #2 클러스터
+- kind 로  노드 cp 1대 와 워커노드 2대를 만들었음
+(이유: 노드 하나만 해버리면 장애가일어낫을때 대처도 안되고 복구하는동안 모든서비스가 다 죽어버림)
+- 이중화를 보여주기 위해 한번 노드를 껏다가 켜봄 결과로는 멈추자 워커노드2가 NotReady가 됏고 다시켜자 worker2 안의 파드의 컨테이너들이 재시작 되었음 없어지고 만들어진게 아님!
