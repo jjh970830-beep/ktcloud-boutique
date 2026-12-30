@@ -21,7 +21,10 @@ spec:
         - name: PORT
           value: "5050"
         - name: PRODUCT_CATALOG_SERVICE_ADDR
-          value: "productcatalogservice:3550"
+          valueFrom:
+            configMapKeyRef:
+              name: service-addresses
+              key: PRODUCT_CATALOG_SERVICE_ADDR
         - name: SHIPPING_SERVICE_ADDR
           value: "shippingservice:50051"
         - name: PAYMENT_SERVICE_ADDR
@@ -29,7 +32,10 @@ spec:
         - name: EMAIL_SERVICE_ADDR
           value: "emailservice:5000"
         - name: CURRENCY_SERVICE_ADDR
-          value: "currencyservice:7000"
+          valueFrom:
+            configMapKeyRef:
+              name: service-addresses
+              key: CURRENCY_SERVICE_ADDR
         - name: CART_SERVICE_ADDR
           value: "cartservice:7070"
 

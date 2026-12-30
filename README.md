@@ -74,3 +74,11 @@ redis는 `redis:alpine`을 씁니다.
 - v2를 apply하니 레플리카셋이 하나 더 생겼고 옛날 v1 레플리카셋은 파드 0개로 보관됐다.
 - `kubectl rollout undo`로 v1으로 되돌렸다. 새 레플리카셋이 안 생긴 이유: 원래 있던걸 다시 재가동.
 - 주의: undo는 파일을 안 바꿔 준다. 그대로 두면 다른사람이 적용할때 문제가 생길수도있고 파일을 안바꾼상태에서 적용시킬 우려도 있음. 그래서 `frontend.yaml`도 v1으로 고쳐서 apply했다.
+
+### #8 설정값을 ConfigMap으로 분리
+
+- frontend와 checkout이 같이 쓰는 주소 두 개를 `service-addresses` ConfigMap에 모았다. 좋은 점: 같이쓰는 주소를  번거롭게 여러번 하지않구 한꺼번에 바꿀수있다.
+- 디플로이먼트 env는 값 대신 `valueFrom.configMapKeyRef`로 어느 주소록의 어느 칸을 볼지 적는다(값은 안적음).
+- 망가뜨리기: 주소록의 환율 주소를 7001로 바꿨는데 화면이 계속 잘 됐다. 이유: 생성된 파드에는 이미 전 7000이 들어가있다.
+- `rollout restart`로 파드를 다시 띄우니 `i/o timeout` 에러. 뜻: 한참 불러봣지만 대답이 안옴. 한참 기다린 이유: 7001번 문이 없어서 대답 없이 사라졌고, 정해진 시간까지 기다리다 포기.
+- 정리: ConfigMap을 고치면 그 주소록을 쓰는 서비스 전부 rollout restart.
